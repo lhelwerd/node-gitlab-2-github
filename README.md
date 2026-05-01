@@ -151,11 +151,20 @@ Specify Region (example: us-west-1) of bucket [list of regions](https://docs.aws
 
 ### usermap
 
-Maps the usernames from gitlab to github. If the assinee of the gitlab issue is equal to the one currently logged in github it will also get assigned without a usermap. The Mentions in issues will also be translated to the new github name.
+Maps the usernames from GitLab to GitHub. This is used to properly set assignees 
+in issues and PRs and to translate mentions in issues. If the assignee of the 
+GitLab issue is equal to the one currently logged in GitHub, it will also get 
+assigned without a usermap. The Mentions in issues will also be translated to 
+the new GitHub name.
 
 ### projectmap
 
-When one renames the project while transfering so that the projects don't loose there links to the mentioned issues.
+This is useful when migrating multiple projects if they are renamed at 
+destination. Provide a map from GitLab names to GitHub names so that any 
+cross-project references (e.g. issues) are not lost. When one renames the 
+project while transferring, this ensures that the projects don't lose their 
+links to the mentioned issues. If only one project is migrated, this map has no 
+effect.
 
 ### csvImport.projectMapCsv
 
@@ -234,11 +243,11 @@ Set to `true` (default) to enable using the [GitHub preview API for importing is
 
 If this is set to `true` (default) then the migration process will automatically create empty dummy issues for every 'missing' GitLab issue (if you deleted a GitLab issue for example). Those issues will be closed on Github and they ensure that the issue ids stay the same on both GitLab and Github.
 
-#### usePlaceholderMilestonesForMissingMilestones
+### usePlaceholderMilestonesForMissingMilestones
 
 If this is set to `true` (default) then the migration process will automatically create empty dummy milestones for every 'missing' GitLab milestone (if you deleted a GitLab milestone for example). Those milestones will be closed on Github and they ensure that the milestone ids stay the same on both GitLab and Github.
 
-#### useReplacementIssuesForCreationFails
+### useReplacementIssuesForCreationFails
 
 If this is set to `true` (default) then the migration process will automatically create so called "replacement-issues" for every issue where the migration fails. This replacement issue will be exactly the same, but the original description will be lost. In the future, the description of the replacement issue will also contain a link to the original issue on GitLab. This way, users who still have access to the GitLab repository can still view its content. However, this is still an open task. (TODO)
 
@@ -269,14 +278,6 @@ Suggested values:
 ### mergeRequests
 
 Object consisting of `logfile` and `log`. If `log` is set to `true`, then the merge requests are logged in the specified file and not migrated. Conversely, if `log` is set to `false`, then the merge requests are migrated to GitHub and not logged. If the source or target branches linked to the merge request have been deleted, the merge request cannot be migrated to a pull request; instead, an issue with a custom "gitlab merge request" tag is created with the full comment history of the merge request.
-
-### usermap
-
-Maps gitlab user names to github users. This is used to properly set assignees in issues and PRs and to translate mentions in issues.
-
-### projectmap
-
-This is useful when migrating multiple projects if they are renamed at destination. Provide a map from gitlab names to github names so that any cross-project references (e.g. issues) are not lost.
 
 ## Import limit
 
