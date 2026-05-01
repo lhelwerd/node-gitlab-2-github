@@ -815,8 +815,13 @@ export class GithubHelper {
       /^mentioned in issue #\d+.*/i.test(noteBody) ||
       // /^marked this issue as related to #\d+/i.test(noteBody) ||
       /^mentioned in merge request !\d+/i.test(noteBody) ||
+      /^mentioned in commit [0-9a-f]{7,40}$/i.test(noteBody) ||
+      /^mentioned in task #\d+$/i.test(noteBody) ||
       /^changed the description.*/i.test(noteBody) ||
-      /^changed title from.*to.*/i.test(noteBody);
+      /^changed title from.*to.*/i.test(noteBody) ||
+      /^added \d+ commits/i.test(noteBody) ||
+      /^left review comments$/i.test(noteBody) ||
+      /^unassigned .*$/i.test(noteBody);
 
     const matchingComment = settings.skipMatchingComments.reduce(
       (a, b) => a || new RegExp(b, 'i').test(noteBody),
