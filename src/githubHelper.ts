@@ -24,7 +24,8 @@ type GitHubPullRequest = PullsListResponseData[0];
 const gitHubLocation = 'https://github.com';
 
 // Source for regex: https://stackoverflow.com/a/30281147
-const usernameRegex = new RegExp('\\B@([a-z0-9](?:-(?=[a-z0-9])|[a-z0-9]){0,38}(?<=[a-z0-9]))', 'gi')
+// Adjusted to add: periods in usernames
+const usernameRegex = new RegExp('\\B@([a-z0-9](?:-(?=[a-z0-9])|\\.(?=[a-z0-9])|[a-z0-9]){0,38}(?<=[a-z0-9]))', 'gi')
 
 interface CommentImport {
   created_at?: string;
