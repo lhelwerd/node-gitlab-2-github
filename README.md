@@ -184,6 +184,14 @@ If this is set to `true` (default) then labels from GitLab will be converted to 
 
 If this is set to `true` (default) then issues and pull requests will get information about assignees (both), reviewers and approvers (PR only) added to their description.
 
+#### conversion.migratedLine
+
+If this is set to `skip` then no extra line indicating that the issue or pull 
+request is migrated from GitLab will be added to the description. If this is set 
+to `raw` (default) then a line like `*Migrated from GitLab*` will be added at 
+the end of the description. If this is set to `url` (default) then the same line 
+will include a link to the original issue or merge request on GitLab.
+
 ### transfer
 
 #### transfer.milestones

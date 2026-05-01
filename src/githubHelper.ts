@@ -1655,8 +1655,10 @@ export class GithubHelper {
       str = await this.addIssueInformation(issue, str)
     }
 
-    if ('web_url' in item) {
-      str += '\n\n*Migrated from GitLab: ' + item.web_url + '*';
+    if ('web_url' in item && settings.conversion.migratedLine !== 'skip') {
+      str += '\n\n*Migrated from GitLab' +
+        (settings.conversion.migratedLine === 'raw' ? '' : ': ' + item.web_url) +
+        '*';
     }
 
     return str;

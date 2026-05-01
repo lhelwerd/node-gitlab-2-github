@@ -18,6 +18,7 @@ export default interface Settings {
   conversion: {
     useLowerCaseLabels: boolean;
     addIssueInformation: boolean;
+    migratedLine: "raw" | "skip" | "url";
   };
   transfer: {
     description: boolean;
