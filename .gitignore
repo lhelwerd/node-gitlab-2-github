@@ -33,6 +33,9 @@ settings.ts
 # ignore the log file
 merge-requests.json
 
+# ignore the users export
+users.txt
+
 # ignore the lock
 #package-lock.json
 
